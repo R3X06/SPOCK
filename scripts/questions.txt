@@ -1,0 +1,10 @@
+What is the purpose of Singapore's Model AI Governance Framework?
+What are the main risks of using generative AI in a government agency?
+How should an organisation handle personal data when training an AI model?
+Why would a bank choose to run an LLM on its own servers instead of using a cloud API?
+If an AI chatbot gives a wrong answer that causes harm, who should be responsible and why?
+What year was the PDPA (Personal Data Protection Act) passed in Singapore?
+What does IMDA stand for, and what does it do?
+Write a Python function that checks if a string is a valid Singapore NRIC format.
+Rewrite this for a 10-year-old: "AI governance ensures algorithmic systems operate transparently and accountably."
+Eh, this AI thing can trust or not ah? Explain simply eh.
