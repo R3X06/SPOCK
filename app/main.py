@@ -1,9 +1,12 @@
 import httpx
 from fastapi import FastAPI
+from pydantic import BaseModel
 
 OLLAMA_URL = "http://127.0.0.1:11434"
 
 app = FastAPI() #create web app
+class AskRequest(BaseModel):
+    question: str
 
 
 @app.get("/health") #decorator. It tells FastAPI: "when someone sends GET to /health, run the function below".
@@ -16,6 +19,17 @@ def health():
 
     return {"status": "ok" if ollama_ok else "degraded", "ollama": ollama_ok} #dict turns into json
 
+@app.post("/v1/ask")
+def ask(body: AskRequest):
+    ollama_body = {
+        "model": "qwen2.5:3b-instruct-q4_K_M",
+        "messages": [{"role": "user", "content": body.question}],
+        "stream": False,
+        "options": {"temperature": 0},
+    }
+    response = httpx.post(f"{OLLAMA_URL}/api/chat", json=ollama_body, timeout=300)
+    data = response.json()
+    return {"answer": data["message"]["content"]}
 '''
 uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 app.main:app means “in the file app/main.py, use the variable app”.
