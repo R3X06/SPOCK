@@ -1,6 +1,14 @@
 import httpx
-from fastapi import FastAPI
+from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel
+import os
+from dotenv import load_dotenv
+
+load_dotenv()                                  # reads .env into environment variables
+API_KEYS = {}
+for pair in os.getenv("API_KEYS", "").split(","):
+    name, key = pair.split(":")
+    API_KEYS[key] = name
 
 OLLAMA_URL = "http://127.0.0.1:11434"
 
@@ -20,7 +28,9 @@ def health():
     return {"status": "ok" if ollama_ok else "degraded", "ollama": ollama_ok} #dict turns into json
 
 @app.post("/v1/ask")
-def ask(body: AskRequest):
+def ask(body: AskRequest, x_api_key: str | None = Header(default=None)):
+    if x_api_key not in API_KEYS:
+        raise HTTPException(status_code=401, detail="Missing or invalid API key")
     ollama_body = {
         "model": "qwen2.5:3b-instruct-q4_K_M",
         "messages": [{"role": "user", "content": body.question}],
